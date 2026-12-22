@@ -6,10 +6,10 @@ Subject: [PATCH] Prevent entities from moving into weak loaded chunks
 This also should mitigate most cases of memory leaks caused by massive weak loaded projectiles
 
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 8aed2dead0314811aaebc9735362ae98b1f3fafa..c30c53942005d230e73841c9e6bb4d05e746d866 100644
+index 453ee82e3f9a4f165b20c4a68a23b7915cf83fc7..9a359606842f44e217fdca55bd56b486008ab9bc 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -250,7 +250,7 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
+@@ -251,7 +251,7 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
      }
  
      // Paper start
@@ -18,7 +18,7 @@ index 8aed2dead0314811aaebc9735362ae98b1f3fafa..c30c53942005d230e73841c9e6bb4d05
          // copied code from collision methods, so that we can guarantee that they won't load chunks (we don't override
          // CollisionGetter methods for VoxelShapes)
          // be more strict too, add a block (dumb plugins in move events?)
-@@ -276,8 +276,40 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
+@@ -277,8 +277,40 @@ public class ServerLevel extends Level implements ServerEntityGetter, WorldGenLe
              }
          }
  
@@ -60,7 +60,7 @@ index 8aed2dead0314811aaebc9735362ae98b1f3fafa..c30c53942005d230e73841c9e6bb4d05
      public final void loadChunksForMoveAsync(AABB box, ca.spottedleaf.concurrentutil.util.Priority priority,
                                               java.util.function.Consumer<List<net.minecraft.world.level.chunk.ChunkAccess>> onLoad) {
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 8efddde48490eb05268b5b285551c8e61a3b61d6..6565b517710e6a2ed7a1fcf617b1a46279bab149 100644
+index c02c7967909207e4803899b17d68d7fbd857cbd8..721cdb2681656ec3220fd1a429f4b007cc5d9ec6 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
 @@ -388,6 +388,7 @@ public abstract class Entity implements SyncedDataHolder, DebugValueSource, Name

@@ -13,6 +13,7 @@ public class ProtocolSupport extends ConfigModules {
         return EnumConfigCategory.NETWORK.getBaseKeyName() + ".protocol-support";
     }
 
+    public static boolean strictMode = false;
     public static boolean jadeProtocol = false;
     public static boolean appleskinProtocol = false;
     public static int appleskinSyncTickInterval = 20;
@@ -32,6 +33,7 @@ public class ProtocolSupport extends ConfigModules {
 
     @Override
     public void onLoaded() {
+        strictMode = config.getBoolean(getBasePath() + ".strict-mode", strictMode);
         jadeProtocol = config.getBoolean(getBasePath() + ".jade-protocol", jadeProtocol);
         appleskinProtocol = config.getBoolean(getBasePath() + ".appleskin-protocol", appleskinProtocol);
         appleskinSyncTickInterval = config.getInt(getBasePath() + ".appleskin-protocol-sync-tick-interval", appleskinSyncTickInterval);
@@ -43,7 +45,7 @@ public class ProtocolSupport extends ConfigModules {
         syncmaticaQuota = config.getBoolean(getBasePath() + ".syncmatica-quota", syncmaticaQuota);
         syncmaticaQuotaLimit = config.getInt(getBasePath() + ".syncmatica-quota-limit", syncmaticaQuotaLimit);
 
-        //org.leavesmc.leaves.protocol.syncmatica.SyncmaticaProtocol.init(syncmaticaProtocol); // TODO: Uncomment when Leaves 1.21.11 is updated
+        org.leavesmc.leaves.protocol.syncmatica.SyncmaticaProtocol.init(syncmaticaProtocol);
 
         doABarrelRollProtocol = config.getBoolean(getBasePath() + ".do-a-barrel-roll-protocol", doABarrelRollProtocol);
         doABarrelRollAllowThrusting = config.getBoolean(getBasePath() + ".do-a-barrel-roll-allow-thrusting", doABarrelRollAllowThrusting);

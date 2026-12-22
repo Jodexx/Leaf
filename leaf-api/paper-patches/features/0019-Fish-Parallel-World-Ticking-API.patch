@@ -16,13 +16,13 @@ With this approach only new methods are added into already existing Bukkit API, 
   get standarized.
 
 diff --git a/src/main/java/org/bukkit/Server.java b/src/main/java/org/bukkit/Server.java
-index bac633b0c1104c79c87515efb81370a5ea1ec792..d1d7213185073e2bf644cf5967a2334b5b63c250 100644
+index 41e1cbcf005a5a981c7c21f64e00ddc572527d8d..65584f48aa28d05f03912eefa86b09e4a42a2573 100644
 --- a/src/main/java/org/bukkit/Server.java
 +++ b/src/main/java/org/bukkit/Server.java
-@@ -2977,4 +2977,15 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
-      */
-     long getLastTickOversleepTime();
+@@ -2979,4 +2979,15 @@ public interface Server extends PluginMessageRecipient, net.kyori.adventure.audi
      // Gale end - YAPFA - last tick time - API
+ 
+     @NotNull org.leavesmc.leaves.entity.photographer.PhotographerManager getPhotographerManager(); // Leaves - Photographer API
 +
 +    // Fish start - Parallel World Ticking API
 +    /**
